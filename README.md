@@ -1,4 +1,4 @@
-# masters_thesis_plan# Master's Thesis Proposal (Draft)
+# Master's Thesis Proposal (Draft)
 
 ## Working Title
 
