@@ -63,6 +63,8 @@ Possible modalities include:
 - Sitting/Lying Duration
 - Sleep Information (if available)
 
+The status of each parameter is in [thesis/README.md](thesis/README.md#parameters).
+
 ---
 
 # Public Datasets

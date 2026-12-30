@@ -46,21 +46,45 @@ Two folders had wrong names at first: `FrailSafe` was CAREUP-IC, and `PerHeart` 
 
 ## Parameters
 
-Clear rules put every parameter in a group (`scripts/parameters.py`).
+The proposal lists 12 parameters. 7 are ready, 3 are partly ready and 2 are missing. "People" means older people with at least 28 good days, unless the table says something else.
 
-| Group | Parameter | Status |
-| --- | --- | --- |
-| Priority 1, decides | Heart rate (resting, daytime, sleeping), breathing rate in sleep | Tested |
-| Priority 1, decides | Body temperature | Final test in TIHM |
-| Priority 1, half weight | Heart rate variability (HRV) in sleep | Tested |
-| Priority 1, decides | Blood oxygen | Design only, too little good data |
-| Priority 2, supports | Steps, active hours, sleep duration | Tested as support |
-| Priority 2, supports | Accelerometer, gyroscope | Design only |
-| Left out | Blood pressure, glucose, weight, muscle mass, body water, grip strength | Need their own device |
+### Physiological
 
-A phone can measure only the movement signals. A wearable can measure all signals in priority 1 and 2.
+| Parameter | Status | People | Dataset | Why, or what is missing |
+| --- | --- | --- | --- | --- |
+| Heart Rate (HR) | **Ready** | 68 | RESILIENT | Nothing |
+| Heart Rate Variability (HRV) | **Ready** | 60 | RESILIENT | Measured only during sleep |
+| Blood Oxygen (SpO₂) | **Missing** | – | CAREUP-IC | Bad watch values, too few oximeter readings |
+| Body/Skin Temperature | **Ready** | 36 | TIHM | Body temperature only |
+| Respiratory Rate | **Ready** | 60 | RESILIENT | Measured only during sleep |
 
-In RESILIENT a watch counted the steps and measured the heart rate at rest and in the day. A mat under the mattress measured sleep, breathing, HRV and the heart rate in sleep. They stand in for a phone and a wearable.
+### Behavioral
+
+| Parameter | Status | People | Dataset | Why, or what is missing |
+| --- | --- | --- | --- | --- |
+| Accelerometer | **Partly** | 18 in the dataset | MAISON-LLF | Few people, used as daily values |
+| Gyroscope | **Missing** | – | None yet | SisFall and UMAFall have it, not downloaded yet |
+| Step Count | **Ready** | 68 | RESILIENT | Nothing |
+| Physical Activity | **Ready** | 68 | RESILIENT | Counted as active hours per day |
+| Walking Pattern | **Partly** | 18 in the dataset | HAR70+ | Short recordings, not weeks |
+| Sitting/Lying Duration | **Partly** | 18 in the dataset | HAR70+ | Short recordings, not weeks |
+| Sleep Information | **Ready** | 68 | RESILIENT | Used as hours of sleep |
+
+In RESILIENT a watch counted the steps and measured the heart rate. A mat under the mattress measured sleep, breathing and HRV.
+
+### What this data can and cannot show
+
+- It can show that a day is **unusual** for a person.
+- It cannot show that there is an **emergency**. Real emergency examples, data by the second or minute, and the person's answer to "Are you OK?" are missing.
+- The missing parameters do not stop the main part of the thesis. The gyroscope helps with falls. Blood oxygen is left for future work.
+
+### Which parameters decide
+
+- **Priority 1, decide:** heart rate, breathing, temperature, blood oxygen (design only), and HRV with half weight.
+- **Priority 2, support:** steps, activity, sleep, accelerometer and gyroscope. They never decide alone.
+- **Left out:** blood pressure, glucose, weight, muscle mass, body water and grip strength. They need their own device.
+
+The rules are in `scripts/parameters.py` and `METHOD.md`.
 
 ## Is the data real?
 
