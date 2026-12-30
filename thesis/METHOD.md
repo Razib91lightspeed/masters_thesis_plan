@@ -13,14 +13,14 @@ Four yes/no questions are asked for each parameter $j$:
 | $C_j$ | Does it describe movement or sleep? |
 | $A_j$ | Do at least 30 older people in our data have 28 days of it? |
 
-$$
+```math
 \text{role}(j)=
 \begin{cases}
 \text{left out} & \text{if } \neg M_j\\
 \text{priority 1, decider} & \text{if } M_j \wedge V_j\\
 \text{priority 2, supporter} & \text{if } M_j \wedge \neg V_j \wedge C_j
 \end{cases}
-$$
+```
 
 $A_j$ does not change the role. It only says whether the role can be tested now.
 
@@ -37,15 +37,15 @@ $A_j$ does not change the role. It only says whether the role can be tested now.
 
 For person $i$, signal $j$ and day $t$, the value is $x_{ijt}$ (steps and HRV on a logarithmic scale). The normal comes from the 21 days that end one week before today:
 
-$$
+```math
 W_t=\{t-27,\dots,t-7\},\qquad
-m_{ijt}=\operatorname{median}_{s\in W_t} x_{ijs},\qquad
-\sigma_{ijt}=1.4826\cdot\operatorname{median}_{s\in W_t}\lvert x_{ijs}-m_{ijt}\rvert
-$$
+m_{ijt}=\mathrm{median}_{s\in W_t} x_{ijs},\qquad
+\sigma_{ijt}=1.4826\cdot\mathrm{median}_{s\in W_t}\lvert x_{ijs}-m_{ijt}\rvert
+```
 
-$$
+```math
 z_{ijt}=\frac{x_{ijt}-m_{ijt}}{\max(\sigma_{ijt},\sigma_j^{\min})\cdot r_j},\qquad \lvert z_{ijt}\rvert\le 8
-$$
+```
 
 $r_j$ puts all signals on the same scale: after dividing, 1 day in 10 lies beyond 1.28, as in a bell curve. It is learned from other people. The median is used because a few strange days hardly change it.
 
@@ -53,9 +53,9 @@ $r_j$ puts all signals on the same scale: after dividing, 1 day in 10 lies beyon
 
 Signals that show the same thing form one family $f$. Resting, daytime and sleeping heart rate are three views of one heart, so they count once: $z_f$ is their mean, put on the same scale again. With the weights $w_f$ and the known families $K$:
 
-$$
+```math
 D_t=\left(\frac{\sum_{f\in K} w_f\,\lvert z_{ft}\rvert^{p}}{\sum_{f\in K} w_f}\right)^{1/p},\qquad p=4
-$$
+```
 
 This is a weighted power mean. With $p=1$, one strong change would disappear among the normal signals. With $p\to\infty$, only the largest change would count, and several small changes would be ignored. $p=4$ lies in between.
 
@@ -63,9 +63,9 @@ At least two priority 1 measurements are needed. Otherwise the answer is "not en
 
 ## 4. Context C from the supporters
 
-$$
-C_t=\operatorname{clip}\!\left(\operatorname{mean}\!\left(-\frac{z_{\text{movement},t}}{3},\ \frac{\lvert z_{\text{sleep},t}\rvert-0.67}{3}\right),-1,\,1\right)
-$$
+```math
+C_t=\mathrm{clip}\left(\mathrm{mean}\left(-\frac{z_{\text{movement},t}}{3},\ \frac{\lvert z_{\text{sleep},t}\rvert-0.67}{3}\right),-1,\,1\right)
+```
 
 - Less movement than usual makes $C$ positive.
 - More movement than usual makes $C$ negative, because it can explain a faster heart.
@@ -74,9 +74,9 @@ $$
 
 ## 5. Final score
 
-$$
+```math
 \boxed{\,S_t=D_t\,(1+\beta\,C_t),\qquad \beta=0.25\,}\qquad\text{suggest a check-in if } S_t>\theta
-$$
+```
 
 $\theta$ is learned from other people, so that a person gets about one flag in two weeks on ordinary days.
 
@@ -86,11 +86,11 @@ $\theta$ is learned from other people, so that a person gets about one flag in t
 
 **2. The influence of supporters is limited.** Because $-1\le C_t\le 1$:
 
-$$
+```math
 (1-\beta)\,D_t\le S_t\le(1+\beta)\,D_t
-$$
+```
 
-So if $D_t\le\theta/(1+\beta)=0.8\,\theta$, no supporter can cause a flag. If $D_t>\theta/(1-\beta)\approx1.33\,\theta$, no supporter can prevent one. Context only matters in between.
+So if $D_t\le\theta/(1+\beta)=0.8\theta$, no supporter can cause a flag. If $D_t>\theta/(1-\beta)\approx1.33\theta$, no supporter can prevent one. Context only matters in between.
 
 **3. Missing supporters do no harm.** Then $C_t=0$ and $S_t=D_t$.
 
@@ -104,11 +104,11 @@ So if $D_t\le\theta/(1+\beta)=0.8\,\theta$, no supporter can cause a flag. If $D
 
 ## 7. A phone without a wearable
 
-A phone has no decider, so $S_t$ does not exist. A separate, weaker rule is used. With $E_t=0.3\,(-z_{\text{movement},t})+0.7\,E_{t-1}$:
+A phone has no decider, so $S_t$ does not exist. A separate, weaker rule is used. With $E_t=0.3(-z_{\text{movement},t})+0.7E_{t-1}$:
 
-$$
+```math
 P_t=\min(E_t,E_{t-1},E_{t-2})
-$$
+```
 
 The code also divides $E_t$ by a constant, so that it stays on the scale of $z$.
 

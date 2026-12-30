@@ -361,9 +361,9 @@ The accelerometer and gyroscope measure how the phone or bracelet moves. Togethe
 
 The final score of a day is
 
-$$
+```math
 S = D\,(1 + 0.25\,C)
-$$
+```
 
 - **D** comes only from the deciders. It shows how far today is from the person's own normal.
 - **C** comes only from the supporters and lies between −1 and 1. Moving less than usual or unusual sleep raises it. Moving more than usual lowers it.
