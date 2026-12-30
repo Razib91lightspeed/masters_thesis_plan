@@ -7,7 +7,9 @@ Run every script from the folder `thesis`, for example `python3 scripts/thesis_s
 | File | What it does |
 | --- | --- |
 | `pokeme_detector.py` | The detector. All later steps and the app logic build on it |
-| `thesis_step15_method_comparison.py` | Compares the methods on RESILIENT. Run it after every change to the detector |
+| `parameters.py` | Sorts the parameters into priority 1, priority 2 and left out |
+| `thesis_step15_prepare_data.py` | Brings RESILIENT and TIHM into one daily format, sorted by priority. Never reads the TIHM alerts |
+| `thesis_step15_method_comparison.py` | Compares the methods on RESILIENT. Run `thesis_step15_prepare_data.py` first |
 
 ## `data_checks`: only when a dataset changes
 
@@ -20,3 +22,5 @@ Run every script from the folder `thesis`, for example `python3 scripts/thesis_s
 ## `archive`: finished, do not change
 
 The first exploration and steps 4 to 11: the activity-only method and the check-in simulation. Keep them, because they show how the method developed. The links in this folder point to the data and the results, so the scripts still run.
+
+The folder `step15_v2` holds the detector and the comparison before the two priority levels.

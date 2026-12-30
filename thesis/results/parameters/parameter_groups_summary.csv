@@ -1,0 +1,19 @@
+parameter,group,family,weight,device,people_28_days,status,source
+resting_hr,priority 1,heart rate,1.0,wearable,68,test now,RESILIENT
+day_hr,priority 1,heart rate,1.0,wearable,68,test now,"RESILIENT, TIHM"
+sleep_hr,priority 1,heart rate,1.0,wearable,60,test now,"RESILIENT, TIHM"
+breathing,priority 1,breathing,1.0,wearable,60,test now,"RESILIENT, TIHM"
+temperature,priority 1,temperature,1.0,wearable,36,test now,TIHM
+spo2,priority 1,blood oxygen,1.0,wearable,0,design only,"CAREUP-IC, too few good readings"
+hrv,priority 1,HRV,0.5,wearable,60,test now,RESILIENT
+steps,priority 2,movement,0.0,phone and wearable,69,test now,"RESILIENT, home motion in TIHM"
+active_hours,priority 2,movement,0.0,phone and wearable,69,test now,"RESILIENT, home motion in TIHM"
+accelerometer,priority 2,movement,0.0,phone and wearable,18,design only,"MAISON-LLF, daily values"
+gyroscope,priority 2,movement,0.0,phone and wearable,0,design only,PokeMe app only
+sleep_hours,priority 2,sleep,0.0,wearable,68,test now,"RESILIENT, TIHM"
+blood_pressure,left out,blood pressure,0.0,own device,29,,TIHM
+glucose,left out,glucose,0.0,own device,0,,CAREUP-IC
+weight,left out,body,0.0,own device,24,,"TIHM, CAREUP-IC"
+body_water,left out,body,0.0,own device,18,,TIHM
+muscle_mass,left out,body,0.0,own device,18,,TIHM
+grip_strength,left out,body,0.0,own device,7,,CAREUP-IC

@@ -46,18 +46,21 @@ Two folders had wrong names at first: `FrailSafe` was CAREUP-IC, and `PerHeart` 
 
 ## Parameters
 
+Clear rules put every parameter in a group (`scripts/parameters.py`).
+
 | Group | Parameter | Status |
 | --- | --- | --- |
-| Mobile phone | Steps, active hours | Tested |
-| Mobile phone | Accelerometer, gyroscope, walking pattern, still time | Only in the PokeMe app. No dataset has weeks of these from a phone |
-| Wearable | Resting, daytime and sleeping heart rate | Tested |
-| Wearable | Breathing rate in sleep | Tested |
-| Wearable | HRV in sleep | Tested |
-| Wearable | Sleep duration | Used in the detector, not tested alone |
-| Wearable | Blood oxygen, skin temperature | Not used, too little good data |
-| Left out | Glucose, blood pressure, weight, BMI, muscle mass, body water, grip strength, pulse strength, pulse wave | Need their own device, or are not reliable from a watch |
+| Priority 1, decides | Heart rate (resting, daytime, sleeping), breathing rate in sleep | Tested |
+| Priority 1, decides | Body temperature | Final test in TIHM |
+| Priority 1, half weight | Heart rate variability (HRV) in sleep | Tested |
+| Priority 1, decides | Blood oxygen | Design only, too little good data |
+| Priority 2, supports | Steps, active hours, sleep duration | Tested as support |
+| Priority 2, supports | Accelerometer, gyroscope | Design only |
+| Left out | Blood pressure, glucose, weight, muscle mass, body water, grip strength | Need their own device |
 
-In RESILIENT a watch counted the steps, and a mat under the mattress measured breathing, HRV and sleep. They stand in for a phone and a wearable.
+A phone can measure only the movement signals. A wearable can measure all signals in priority 1 and 2.
+
+In RESILIENT a watch counted the steps and measured the heart rate at rest and in the day. A mat under the mattress measured sleep, breathing, HRV and the heart rate in sleep. They stand in for a phone and a wearable.
 
 ## Is the data real?
 
@@ -71,9 +74,9 @@ A blood pressure test was dropped, because a synthetic dataset passed it too. CA
 
 ## Why this data is enough
 
-- **The method learns from days, not from illnesses.** It needs about four weeks per person. RESILIENT has 68 people with at least 28 days of heart rate, and 64 with breathing.
-- **There are many days.** The experiment used 6,671 days from 69 people.
-- **It is enough to see a difference.** For a heart rate rise of 10, the personal baseline found 46 percentage points more than the same limits for all. The 95 % interval is 34 to 59, so it is clearly above zero.
+- **The method learns from days, not from illnesses.** It needs about four weeks per person. RESILIENT has 68 people with at least 28 days of heart rate, and 60 with breathing.
+- **There are many days.** The experiment used 6,592 days from 67 people.
+- **It is enough to see a difference.** For a heart rate rise of 10, the priority rule found 53 percentage points more than the same limits for all. The 95 % interval is 39 to 66, so it is clearly above zero.
 - **There are real alerts for the final test.** TIHM has 135 agitation alerts (27 people), 95 pulse alerts (16 people) and 305 blood pressure alerts (42 people).
 - **Others work with the same amount.** The TIHM authors trained machine learning models on the same 56 people.
 
@@ -83,38 +86,50 @@ A blood pressure test was dropped, because a synthetic dataset passed it too. CA
 
 1. Learn the normal of each person from 21 earlier days. The most recent week is skipped, so that a slow change does not become normal.
 2. Measure how far today is from that normal, for each signal.
-3. Put all signals on the same scale and take the mean of the two largest distances. At least three signals are needed.
-4. A high score suggests a check-in: "Are you OK?"
+3. **D**: combine the priority 1 signals. At least two measurements are needed.
+4. **C**: turn movement and sleep into a number between −1 and 1.
+5. Score = D × (1 + 0.25 × C). A high score suggests a check-in: "Are you OK?"
 
-The code is in `scripts/pokeme_detector.py`.
+If the priority 1 signals are exactly normal, the score is 0. Supporters can never decide alone. The formulas and proofs are in `METHOD.md`, the code is in `scripts/pokeme_detector.py`.
 
 ## Results so far
 
-Step 15, version 2. Real days were changed on purpose, and each method had to find the changes. Thresholds were set on other people, aiming at one flag per person every two weeks. The number in brackets is how often the same days were flagged without a change.
+Step 15, version 3, RESILIENT. Real days were changed on purpose, and each method had to find the changes. Thresholds were set on other people, aiming at one flag per person every two weeks. The number in brackets is how often the same days were flagged without a change.
 
-| Change | Same limits for all | Personal baseline | EWMA | Isolation Forest |
-| --- | --- | --- | --- | --- |
-| Heart rate +10 | 28 % (18 %) | **74 %** (12 %) | 57 % (11 %) | **74 %** (13 %) |
-| Heart rate +5 | 17 % (14 %) | 36 % (14 %) | 20 % (11 %) | **40 %** (14 %) |
-| Breathing +3 | 17 % (15 %) | **41 %** (12 %) | 28 % (10 %) | 33 % (12 %) |
-| HRV −30 % | 15 % (15 %) | **24 %** (11 %) | 13 % (9 %) | 23 % (13 %) |
-| Several small changes | 22 % (19 %) | 50 % (18 %) | 32 % (12 %) | **56 %** (20 %) |
-| Activity −50 % | 21 % (20 %) | 19 % (16 %) | 15 % (12 %) | 19 % (17 %) |
+| Change | Same limits for all | Personal, all signals equal | **Priority rule** | Isolation Forest | One-Class SVM | Autoencoder |
+| --- | --- | --- | --- | --- | --- | --- |
+| Heart rate +5 | 18 % (15 %) | 39 % (14 %) | **48 %** (11 %) | 45 % (18 %) | 32 % (15 %) | 30 % (17 %) |
+| Heart rate +10 | 30 % (16 %) | 78 % (15 %) | **83 %** (15 %) | 73 % (17 %) | 74 % (15 %) | 55 % (17 %) |
+| Breathing +3 | 20 % (16 %) | 54 % (14 %) | **55 %** (13 %) | 46 % (17 %) | 52 % (14 %) | 17 % (16 %) |
+| HRV −30 % | 16 % (15 %) | 32 % (15 %) | 39 % (13 %) | 31 % (18 %) | 37 % (15 %) | **47 %** (16 %) |
+| Several small changes | 21 % (18 %) | 55 % (20 %) | **68 %** (22 %) | 61 % (22 %) | 49 % (20 %) | 45 % (25 %) |
+| Activity −50 % | 20 % (18 %) | 20 % (16 %) | 20 % (18 %) | 20 % (18 %) | 19 % (17 %) | 27 % (26 %) |
+| Busy days, should be ignored | 19 % (16 %) | 23 % (11 %) | 25 % (14 %) | 23 % (12 %) | 19 % (12 %) | 23 % (16 %) |
+
+EWMA found fewer changes than the priority rule in every row, and is in the result files.
 
 What this means:
 
-- Comparing people with themselves works much better than one limit for everyone, for heart rate, breathing and several small changes together.
-- The machine learning method (Isolation Forest) is about as good as the simple personal baseline. It is a little better for several small changes, and a little worse for breathing.
-- HRV is found only a little more often. A drop in activity is not found: steps change too much from day to day.
-- With wearable signals only, the personal baseline finds more (heart rate +5: 51 %) than with steps included (36 %).
-- The personal baseline finds about half of the "several small changes" in every age group: 51 %, 48 % and 51 %. The youngest and oldest groups have only 10 and 11 people.
+- **The priority rule finds far more than the same limits for everyone**, for heart rate, breathing, HRV and several small changes. It also raised the fewest flags on unchanged days (0.47 per week).
+- **It is better than treating all signals equally** for heart rate, HRV and several small changes. For breathing the two are about equal.
+- **Compared with Isolation Forest** it is better for heart rate +10, breathing and HRV. For heart rate +5 there is no clear difference.
+- **The autoencoder is better for HRV** (8 points, interval 4 to 12), and weaker for heart rate and breathing.
+- **With one flag per month** the priority rule still finds 72 % of heart rate +10. Isolation Forest finds 54 %.
+- **A phone alone is weak.** It finds 27 % (11 %) of the activity drops.
+
+What did not work:
+
+- **Busy days are not ignored.** The priority rule should stay quiet, but it flagged 25 % instead of 14 %. No clear difference from the other methods was found.
+- So the results support letting the vital signs decide. They do **not** show yet that movement and sleep improve the score. Step 16 therefore tests the rule with and without supporters.
+
+By age, the priority rule finds 70 % (72–75, 9 people), 70 % (76–87, 39 people) and 58 % (88–99, 11 people) of the several small changes. The youngest and oldest groups are too small for a firm conclusion.
 
 ## Limits
 
 - The changes were designed for the test. They are not medical events, and their sizes still need sources from the literature.
-- This is a development result. The method was improved after a first run on the same dataset. Version 1 had two mistakes: it threw away most sleep mat nights, and CUSUM could not raise a flag. It is kept in `results/thesis_step15_method_comparison`.
-- The number of flags was not exactly equal for all methods on new people (0.72 per week for the same limits, about 0.5 for the others). This gives the same limits an advantage, and they still found fewer changes.
-- The final test on the real TIHM alerts has not been done.
+- This is a development result. The method was changed twice after looking at the same dataset, so these numbers can be too good. Only the TIHM test can confirm them.
+- Many comparisons were made. An interval close to zero is weak evidence.
+- The number of flags was not exactly equal for all methods on new people (0.75 per week for the same limits, 0.47 to 0.55 for the others).
 
 ## Steps
 
@@ -127,8 +142,8 @@ What this means:
 | 12 | Which signals have enough days | Done |
 | 13 | Is the data real | Done |
 | 14 | Age groups | Done |
-| 15 | Detector with eight signals, four methods compared | Done |
-| 16 | Final test on real TIHM alerts, with frozen settings | **Next** |
+| 15 | Priority rule, eight methods compared (version 3) | Done, settings frozen |
+| 16 | Final test on real TIHM alerts, plan in `FINAL_TEST_PLAN.md` | **Next** |
 
 ## Folders
 
@@ -143,7 +158,9 @@ What this means:
 
 ```bash
 pip install pandas numpy scikit-learn matplotlib
+python3 scripts/parameters.py
 python3 scripts/pokeme_detector.py
+python3 scripts/thesis_step15_prepare_data.py
 python3 scripts/thesis_step15_method_comparison.py
 ```
 

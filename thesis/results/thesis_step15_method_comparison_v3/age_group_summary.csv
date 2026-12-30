@@ -1,0 +1,8 @@
+method,"[72, 75] n=9","[76, 87] n=39","[88, 99] n=11",unknown n=3
+same limits for all,41,18,22,0
+"personal, all equal",61,55,55,47
+priority rule,70,70,58,77
+personal EWMA,33,39,36,40
+Isolation Forest,52,61,68,57
+One-Class SVM,46,50,46,50
+autoencoder,46,44,48,47

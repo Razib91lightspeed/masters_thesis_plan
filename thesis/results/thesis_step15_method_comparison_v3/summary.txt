@@ -1,0 +1,74 @@
+People with at least 35 days: 69. Signals: resting_hr, day_hr, sleep_hr, breathing, hrv, steps, active_hours, sleep_hours
+Fold 1 of 5 done
+Fold 2 of 5 done
+Fold 3 of 5 done
+Fold 4 of 5 done
+Fold 5 of 5 done
+
+UNCHANGED DAYS: flags per person per week (67 people, 6592 days)
+flags                1 flag per 2 weeks  1 flag per month
+same limits for all                0.75              0.34
+personal, all equal                0.55              0.28
+priority rule                      0.47              0.23
+personal EWMA                      0.55              0.31
+Isolation Forest                   0.55              0.25
+One-Class SVM                      0.54              0.28
+autoencoder                        0.54              0.26
+phone only                         0.51              0.25
+
+CHANGES FOUND at 1 flag per 2 weeks. In brackets: flagged anyway, without a change
+  heart rate +5  (63 people, 567 events)
+    same limits for all 18% (15%)   personal, all equal 39% (14%)   priority rule 48% (11%)   personal EWMA 22% (12%)   Isolation Forest 45% (18%)   One-Class SVM 32% (15%)   autoencoder 30% (17%)   phone only 8% (8%)
+  heart rate +10  (63 people, 571 events)
+    same limits for all 30% (16%)   personal, all equal 78% (15%)   priority rule 83% (15%)   personal EWMA 60% (11%)   Isolation Forest 73% (17%)   One-Class SVM 74% (15%)   autoencoder 55% (17%)   phone only 9% (9%)
+  breathing +3  (63 people, 567 events)
+    same limits for all 20% (16%)   personal, all equal 54% (14%)   priority rule 55% (13%)   personal EWMA 37% (11%)   Isolation Forest 46% (17%)   One-Class SVM 52% (14%)   autoencoder 17% (16%)   phone only 10% (10%)
+  HRV -30%  (63 people, 568 events)
+    same limits for all 16% (15%)   personal, all equal 32% (15%)   priority rule 39% (13%)   personal EWMA 18% (11%)   Isolation Forest 31% (18%)   One-Class SVM 37% (15%)   autoencoder 47% (16%)   phone only 8% (8%)
+  activity -50%  (66 people, 586 events)
+    same limits for all 20% (18%)   personal, all equal 20% (16%)   priority rule 20% (18%)   personal EWMA 14% (12%)   Isolation Forest 20% (18%)   One-Class SVM 19% (17%)   autoencoder 27% (26%)   phone only 27% (11%)
+  several small changes  (62 people, 526 events)
+    same limits for all 21% (18%)   personal, all equal 55% (20%)   priority rule 68% (22%)   personal EWMA 38% (14%)   Isolation Forest 61% (22%)   One-Class SVM 49% (20%)   autoencoder 45% (25%)   phone only 18% (10%)
+  heart rate +5, moving less  (63 people, 566 events)
+    same limits for all 22% (16%)   personal, all equal 47% (16%)   priority rule 51% (13%)   personal EWMA 26% (13%)   Isolation Forest 50% (18%)   One-Class SVM 37% (17%)   autoencoder 34% (18%)   phone only 17% (9%)
+  BUSY DAYS (should be ignored)  (67 people, 633 events)
+    same limits for all 19% (16%)   personal, all equal 23% (11%)   priority rule 25% (14%)   personal EWMA 13% (8%)   Isolation Forest 23% (12%)   One-Class SVM 19% (12%)   autoencoder 23% (16%)   phone only 6% (9%)
+
+CHANGES FOUND at 1 flag per month. In brackets: flagged anyway, without a change
+  heart rate +5  (63 people, 567 events)
+    same limits for all 10% (7%)   personal, all equal 13% (7%)   priority rule 30% (5%)   personal EWMA 8% (6%)   Isolation Forest 28% (10%)   One-Class SVM 14% (7%)   autoencoder 14% (9%)   phone only 4% (4%)
+  heart rate +10  (63 people, 571 events)
+    same limits for all 15% (9%)   personal, all equal 51% (6%)   priority rule 72% (8%)   personal EWMA 28% (6%)   Isolation Forest 54% (9%)   One-Class SVM 48% (8%)   autoencoder 40% (9%)   phone only 4% (4%)
+  breathing +3  (63 people, 567 events)
+    same limits for all 9% (9%)   personal, all equal 32% (6%)   priority rule 50% (7%)   personal EWMA 12% (6%)   Isolation Forest 22% (8%)   One-Class SVM 29% (7%)   autoencoder 8% (8%)   phone only 4% (4%)
+  HRV -30%  (63 people, 568 events)
+    same limits for all 8% (8%)   personal, all equal 12% (7%)   priority rule 27% (8%)   personal EWMA 7% (6%)   Isolation Forest 15% (9%)   One-Class SVM 20% (8%)   autoencoder 33% (8%)   phone only 4% (4%)
+  activity -50%  (66 people, 586 events)
+    same limits for all 9% (9%)   personal, all equal 8% (8%)   priority rule 11% (9%)   personal EWMA 5% (5%)   Isolation Forest 10% (8%)   One-Class SVM 8% (8%)   autoencoder 14% (13%)   phone only 10% (5%)
+  several small changes  (62 people, 526 events)
+    same limits for all 10% (8%)   personal, all equal 20% (8%)   priority rule 47% (11%)   personal EWMA 12% (7%)   Isolation Forest 41% (10%)   One-Class SVM 20% (9%)   autoencoder 27% (15%)   phone only 7% (5%)
+  heart rate +5, moving less  (63 people, 566 events)
+    same limits for all 10% (8%)   personal, all equal 13% (8%)   priority rule 36% (7%)   personal EWMA 9% (7%)   Isolation Forest 31% (10%)   One-Class SVM 16% (8%)   autoencoder 17% (9%)   phone only 6% (4%)
+  BUSY DAYS (should be ignored)  (67 people, 633 events)
+    same limits for all 9% (8%)   personal, all equal 8% (5%)   priority rule 13% (6%)   personal EWMA 5% (5%)   Isolation Forest 10% (7%)   One-Class SVM 8% (6%)   autoencoder 10% (8%)   phone only 3% (4%)
+
+PRIORITY RULE minus another method, 95 % interval (1 flag per 2 weeks)
+  heart rate +5                  same limits for all +29% (+17% to +41%)   personal, all equal +8% (+3% to +14%)   Isolation Forest +3% (-4% to +10%)   autoencoder +17% (+10% to +24%)
+  heart rate +10                 same limits for all +53% (+39% to +66%)   personal, all equal +5% (+1% to +9%)   Isolation Forest +10% (+4% to +16%)   autoencoder +28% (+21% to +35%)
+  breathing +3                   same limits for all +36% (+26% to +46%)   personal, all equal +2% (-2% to +5%)   Isolation Forest +9% (+4% to +14%)   autoencoder +39% (+32% to +46%)
+  HRV -30%                       same limits for all +23% (+12% to +33%)   personal, all equal +7% (+2% to +11%)   Isolation Forest +7% (+1% to +13%)   autoencoder -8% (-12% to -4%)
+  activity -50%                  same limits for all -0% (-10% to +8%)   personal, all equal -0% (-5% to +4%)   Isolation Forest -0% (-5% to +4%)   autoencoder -8% (-14% to -2%)
+  several small changes          same limits for all +47% (+35% to +57%)   personal, all equal +13% (+7% to +18%)   Isolation Forest +8% (+0% to +15%)   autoencoder +23% (+16% to +30%)
+  heart rate +5, moving less     same limits for all +29% (+16% to +40%)   personal, all equal +5% (-1% to +10%)   Isolation Forest +2% (-5% to +8%)   autoencoder +17% (+10% to +25%)
+  BUSY DAYS (should be ignored)  same limits for all +6% (-4% to +14%)   personal, all equal +2% (-3% to +6%)   Isolation Forest +2% (-4% to +7%)   autoencoder +2% (-3% to +6%)
+
+BY AGE GROUP: 'several small changes' found (1 flag per 2 weeks)
+                     [72, 75] n=9  [76, 87] n=39  [88, 99] n=11  unknown n=3
+method                                                                      
+same limits for all            41             18             22            0
+personal, all equal            61             55             55           47
+priority rule                  70             70             58           77
+personal EWMA                  33             39             36           40
+Isolation Forest               52             61             68           57
+One-Class SVM                  46             50             46           50
+autoencoder                    46             44             48           47
