@@ -14,11 +14,13 @@ Current consumer wearable devices mainly rely on simple threshold-based alarms (
 
 Instead of detecting a single event such as a fall, this research investigates whether machine learning algorithms can learn an individual's normal physiological and behavioral patterns and detect meaningful deviations that may require attention.
 
+The thesis is about people aged **60 and over**.
+
 ---
 
 # Research Problem
 
-Can a machine learning model learn an individual's normal physiological and behavioral patterns from multimodal sensor data and detect anomalies that may indicate declining health or unusual conditions?
+Can a machine learning model learn an individual's normal physiological and behavioral patterns from multimodal sensor data and detect deviations that may need attention, with fewer false alarms than the same limits for everyone?
 
 ---
 
@@ -27,11 +29,12 @@ Can a machine learning model learn an individual's normal physiological and beha
 The objectives of this thesis are:
 
 - Study existing anomaly detection techniques for healthcare.
-- Collect and combine multiple publicly available datasets.
+- Collect several publicly available datasets and test the same method on each of them separately.
 - Develop a multimodal data preprocessing pipeline.
+- Sort the parameters into two priority levels with clear rules.
 - Design and implement one or more anomaly detection algorithms.
 - Compare different anomaly detection approaches.
-- Evaluate detection performance using benchmark datasets.
+- Evaluate detection performance with designed changes and with real alerts.
 - Discuss how the proposed algorithm could be integrated into a future wearable and mobile monitoring system.
 
 ---
@@ -48,7 +51,7 @@ Possible modalities include:
 - Heart Rate Variability (HRV)
 - Blood Oxygen (SpO₂)
 - Body/Skin Temperature
-- Respiratory Rate (if available)
+- Respiratory Rate
 
 ## Behavioral
 
@@ -62,35 +65,19 @@ Possible modalities include:
 
 ---
 
-# Candidate Public Datasets
+# Public Datasets
 
-The thesis will utilize publicly available datasets instead of collecting new hardware data.
+The thesis uses publicly available datasets instead of collecting new hardware data. A dataset is used for the main results only if it has several weeks of daily measurements from people aged 60 and over.
 
-Potential datasets include:
+| Dataset | People and age | What it gives | Role |
+|---------|----------------|---------------|------|
+| RESILIENT | 73 people, 72 to 99 (3 unknown) | Heart rate, breathing, HRV, steps, sleep | Building and comparing the methods |
+| TIHM | 56 people, 70 and over | Home motion, heart rate, temperature, 608 alerts | Final test with real alerts |
+| MAISON-LLF | 18 people, 60 to 94 | Daily accelerometer, heart rate and sleep summaries | Possible extra test |
+| CAREUP-IC | 65 people, 60 to 86 | Heart rate and breathing in sleep (18 people) | Possible extra test |
+| HAR70+ | 18 people, 70 to 95 | Labelled sitting, lying and walking | Activity recognition only |
 
-## Physiological
-
-- PhysioNet
-- MIMIC
-- BIDMC
-- IEEE SPC datasets
-
-## Human Activity
-
-- PAMAP2
-- WISDM
-- MobiAct
-- UCI HAR
-- UniMiB SHAR
-
-## Elderly / Fall Related
-
-- SisFall
-- UP-FALL
-- FARSEEING
-- SmartFall
-
-Multiple datasets may be combined depending on compatibility.
+The datasets are not merged, because they were measured with different devices. General datasets such as PhysioNet, PAMAP2, WISDM or SisFall can be used as background in the literature review.
 
 ---
 
@@ -100,18 +87,18 @@ Possible algorithms include:
 
 Traditional ML
 
+- Personal baseline with the priority rule (proposed method)
+- Moving average (EWMA)
 - Isolation Forest
 - One-Class SVM
-- Local Outlier Factor
-- Gaussian Mixture Models
+- Local Outlier Factor (optional)
+- Gaussian Mixture Models (optional)
 
-Deep Learning
+Neural networks
 
-- Autoencoders
-- LSTM Autoencoders
-- Variational Autoencoders
-- Transformer-based anomaly detection
-- Temporal Convolution Networks
+- Autoencoder
+
+LSTM autoencoders, variational autoencoders, transformers and temporal convolution networks are covered in the literature review. They need more data than about 70 people with one row per day.
 
 The thesis will compare suitable approaches and evaluate their strengths and weaknesses.
 
@@ -122,6 +109,7 @@ The thesis will compare suitable approaches and evaluate their strengths and wea
 This thesis aims to contribute:
 
 - A multimodal data fusion pipeline.
+- A two-level priority rule, in which supporting signals can change the score but never decide alone.
 - A personalized anomaly detection framework.
 - Performance comparison of multiple anomaly detection algorithms.
 - Evaluation using multiple public datasets.
@@ -180,7 +168,7 @@ Hardware implementation is intentionally left as future work.
 - Identify public datasets
 - Compare modalities
 - Clean and normalize data
-- Merge compatible datasets
+- Bring every dataset into the same daily format
 
 ---
 
@@ -196,13 +184,20 @@ Hardware implementation is intentionally left as future work.
 
 Compare methods using:
 
-- Accuracy
+With designed changes (RESILIENT):
+
+- Share of changes found, next to the share flagged without a change
+- False Alarm Rate
+- Detection Delay
+
+With real alerts (TIHM):
+
 - Precision
 - Recall
 - F1-score
 - ROC-AUC
-- False Alarm Rate
-- Detection Delay
+
+Accuracy is not used, because most days are normal. A method that never warns would still get a high accuracy.
 
 ---
 
@@ -228,17 +223,18 @@ The long-term product will combine wearable sensors, mobile devices, and machine
 
 The objective of this thesis is **not** to diagnose specific diseases or detect a single event (e.g., falls). Instead, the focus is on developing a **personalized multimodal anomaly detection algorithm** capable of identifying deviations from an individual's normal physiological and behavioral patterns that may indicate a need for further attention.
 
-The following parameters have been selected based on three criteria:
+The following parameters have been selected based on four criteria:
 
+- Can a phone or a wearable measure it without a separate device?
+- Is it a vital sign, or does it describe movement or sleep?
 - Availability in public datasets
 - Relevance to elderly health monitoring
-- Suitability for machine learning and anomaly detection
 
 ---
 
-## High Priority Parameters (Core Dataset)
+## Priority 1: Deciders
 
-These parameters should form the foundation of the proposed anomaly detection framework.
+These are vital signs or direct signs of how the body works. Only these parameters can trigger a check-in. All have weight 1, except HRV with weight 0.5, because HRV is not one of the vital signs in the hospital score NEWS2.
 
 ### ❤️ Heart Rate (HR)
 
@@ -254,33 +250,16 @@ Heart rate is one of the most widely available physiological measurements in wea
 
 ---
 
-### 🚶 Accelerometer
+### 🌬️ Respiratory Rate
 
 **Purpose**
 
-- Measure body movement.
-- Detect changes in daily activity.
-- Estimate physical activity levels.
-- Monitor sedentary behavior.
+- Monitor breathing during sleep.
+- Detect respiratory-related deviations.
 
 **Reason**
 
-Movement patterns often change before noticeable health deterioration and are essential for understanding daily routines.
-
----
-
-### 🧭 Gyroscope
-
-**Purpose**
-
-- Measure body orientation.
-- Analyze posture.
-- Improve activity recognition.
-- Complement accelerometer measurements.
-
-**Reason**
-
-Using both accelerometer and gyroscope data significantly improves behavioral modeling and anomaly detection accuracy.
+Breathing rate is a vital sign and is available for 60 people in RESILIENT with at least 28 days.
 
 ---
 
@@ -308,13 +287,55 @@ Temperature changes may indicate illness or infection and become more informativ
 
 **Reason**
 
-SpO₂ is commonly available in modern wearable devices and provides valuable physiological information, particularly when combined with heart rate and activity.
+SpO₂ is a vital sign. Many modern wearables measure it, and it is most useful together with heart rate and activity.
+
+It is part of the design, but the available datasets do not have enough good SpO₂ data to test it.
 
 ---
 
-## Medium Priority Parameters (Recommended)
+### ❤️ Heart Rate Variability (HRV)
 
-These parameters enhance personalization but may not be available in every dataset.
+**Purpose**
+
+- Measure autonomic nervous system activity.
+- Monitor recovery and physiological stress.
+- Improve personalized baseline modeling.
+
+---
+
+## Priority 2: Supporters
+
+These parameters describe movement and sleep. They add value, but they cannot be the decision maker. This is the same for the phone and the bracelet.
+
+### 🚶 Accelerometer
+
+**Purpose**
+
+- Measure body movement.
+- Detect changes in daily activity.
+- Estimate physical activity levels.
+- Monitor sedentary behavior.
+
+**Reason**
+
+Movement helps to understand daily routines. For example, a faster heart is less surprising on a busy day than on a quiet day.
+
+---
+
+### 🧭 Gyroscope
+
+**Purpose**
+
+- Measure how the device turns.
+- Help to recognize posture.
+- Improve activity recognition.
+- Complement accelerometer measurements.
+
+**Reason**
+
+The accelerometer and gyroscope measure how the phone or bracelet moves. Together they can improve the recognition of activities such as sitting, standing and walking. In this thesis they are supporting signals: they add context to the vital signs, but do not trigger a check-in on their own.
+
+---
 
 ### 👣 Step Count
 
@@ -336,25 +357,26 @@ These parameters enhance personalization but may not be available in every datas
 
 ---
 
-### ❤️ Heart Rate Variability (HRV)
+## How the Two Levels Work Together
 
-**Purpose**
+The final score of a day is
 
-- Measure autonomic nervous system activity.
-- Monitor recovery and physiological stress.
-- Improve personalized baseline modeling.
+$$
+S = D\,(1 + 0.25\,C)
+$$
+
+- **D** comes only from the deciders. It shows how far today is from the person's own normal.
+- **C** comes only from the supporters and lies between −1 and 1. Moving less than usual or unusual sleep raises it. Moving more than usual lowers it.
+
+If the deciders are normal, D is 0 and the score is 0, whatever the supporters show. The supporters can change the score by at most 25 %. The formulas and proofs are in `thesis/METHOD.md`.
+
+**Phone without a bracelet:** a phone has no deciders. If the person moves much less than usual for several days, the app asks a gentle question ("How are you?"). This is a separate and weaker rule.
 
 ---
 
 ## Optional Parameters
 
-These parameters are useful if available but are not essential to the proposed framework.
-
-### 🌬️ Respiratory Rate
-
-Useful for identifying respiratory-related physiological changes.
-
----
+This parameter is useful if available but is not essential to the proposed framework.
 
 ### 📈 ECG
 
@@ -380,15 +402,21 @@ The following parameters are intentionally excluded to maintain a realistic and 
 
 The ideal dataset (or combination of datasets) should include as many of the following signals as possible:
 
+**Priority 1**
+
 - Heart Rate (HR)
-- Accelerometer
-- Gyroscope
+- Respiratory Rate
 - Skin / Body Temperature
 - Blood Oxygen Saturation (SpO₂)
+- Heart Rate Variability (HRV)
+
+**Priority 2**
+
+- Accelerometer
+- Gyroscope
 - Step Count
+- Physical Activity
 - Sleep Duration / Sleep Quality
-- Heart Rate Variability (HRV) *(optional)*
-- Respiratory Rate *(optional)*
 
 ---
 
@@ -398,8 +426,8 @@ Rather than searching for a single perfect dataset, the research will identify m
 
 The proposed strategy is:
 
-1. Select one **primary multimodal dataset** for algorithm development.
-2. Use one or more **secondary datasets** for external validation and robustness testing.
+1. Use RESILIENT as the **primary multimodal dataset** for algorithm development.
+2. Freeze the settings, then use TIHM as the **secondary dataset** for the final test. MAISON-LLF and CAREUP-IC are possible extra tests.
 3. Evaluate whether the proposed anomaly detection algorithm generalizes across different datasets and populations.
 
 This approach reflects real-world research practice and avoids relying on a single dataset with limited coverage.
