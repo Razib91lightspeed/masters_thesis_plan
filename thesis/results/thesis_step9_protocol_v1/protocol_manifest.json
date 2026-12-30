@@ -1,0 +1,88 @@
+{
+  "version": "pokeme-thesis-protocol-v1.0-candidate",
+  "purpose": "retrospective recorded-activity review; not clinical validation",
+  "input_sha256": {
+    "thesis_quality_audit/tihm_daily_observation.csv": "8ca71718782e0456249d337b3a2a8cf86634dbf158ac0c683a70ae62563a326e",
+    "thesis_step5_pilot/resilient_daily_pilot_scores.csv": "63f44364abaf949d9e12fd731edae58ce337fb3fdc14e93d4181e0c789e83684"
+  },
+  "settings": {
+    "lookback_calendar_days": 21,
+    "minimum_prior_reference_days": 7,
+    "personal_ratio_cutoff": 0.25,
+    "population_early_quantile": 0.1,
+    "early_fraction_of_each_person_observed_date_span": 0.6,
+    "minimum_early_eligible_days_per_person": 7,
+    "tihm_min_reference_event_hours": 3,
+    "tihm_minimum_reference_median": 20,
+    "resilient_min_hr_hours": 12,
+    "resilient_min_step_hours": 18,
+    "tihm_suspected_shared_collection_window": [
+      "2019-06-14",
+      "2019-06-17"
+    ],
+    "tihm_main_protocol_excludes_review_window_from_candidate_and_reference": true
+  },
+  "limitations": [
+    "No independently verified inactivity emergencies or ground-truth positives.",
+    "TIHM home sensor events are not participant movement labels.",
+    "RESILIENT positive HR in an hour does not prove continuous watch wear.",
+    "RESILIENT days are UTC, participant-local date/time is not verified.",
+    "Population cutoff is estimated on early eligible days only.",
+    "Personal reference updates online from prior days, including prior late days.",
+    "The suspected TIHM outage is a sensitivity scenario, not an established invalid-data label.",
+    "Review flags are not true/false positives, clinical accuracy, or emergency alerts."
+  ],
+  "results": {
+    "TIHM": {
+      "total_participant_days": 2738,
+      "participants": 56,
+      "eligible_any_period": 2110,
+      "participants_in_comparison": 45,
+      "early_calibration_days": 1225,
+      "late_comparison_days": 842,
+      "population_cutoff": 225.4,
+      "personal_flags": 29,
+      "population_flags": 111,
+      "categories": {
+        "both": 29,
+        "personal_only": 0,
+        "population_only": 82,
+        "neither": 731
+      }
+    },
+    "RESILIENT": {
+      "total_participant_days": 9970,
+      "participants": 73,
+      "eligible_any_period": 7932,
+      "participants_in_comparison": 67,
+      "early_calibration_days": 4698,
+      "late_comparison_days": 3177,
+      "population_cutoff": 108.70000000000005,
+      "personal_flags": 297,
+      "population_flags": 381,
+      "categories": {
+        "both": 207,
+        "personal_only": 90,
+        "population_only": 174,
+        "neither": 2706
+      }
+    },
+    "TIHM_window_included_sensitivity": {
+      "total_participant_days": 2738,
+      "participants": 56,
+      "eligible_any_period": 2242,
+      "participants_in_comparison": 46,
+      "early_calibration_days": 1237,
+      "late_comparison_days": 973,
+      "population_cutoff": 223.0,
+      "personal_flags": 65,
+      "population_flags": 174,
+      "categories": {
+        "both": 65,
+        "personal_only": 0,
+        "population_only": 109,
+        "neither": 799
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+STEP 8 — SENSOR CONTEXT FOR STRATIFIED REVIEW CASES (NOT MEDICAL VALIDATION)
+Cases processed: 56; TIHM 24; RESILIENT 32.
+Outage review window: 2019-06-14 through 2019-06-17 (sensitivity only, not automatic exclusion).
+TIHM sampled cases inside review window: 7.
+Missing sensor events are not equivalent to inactivity.
+RESILIENT zero steps with contemporaneous HR do not prove watch wear or immobility.
+No review cases are given medical labels. Original data are unchanged.
+
+RESILIENT case days with raw step sum matching Step 7 recorded value: 32/32.
+
+TIHM held-out days with June review window retained: 934, personal flags 63, population flags 171.
+TIHM held-out days outside June review window: 860, personal flags 29, population flags 111.
+Comparison above is a sensitivity check only; it does not demonstrate which flags are true.
+It uses the original calibrated thresholds, not re-calibrated cutoffs.

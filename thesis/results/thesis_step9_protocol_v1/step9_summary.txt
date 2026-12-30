@@ -1,0 +1,38 @@
+STEP 9 — CANDIDATE RESEARCH PROTOCOL v1 (NOT MEDICAL VALIDATION)
+Recomputed personal baselines from preceding eligible days only.
+TIHM: June 14–17 excluded from BOTH candidate scoring and prior reference in primary scenario.
+TIHM: alternative scenario re-runs both methods including the review window.
+RESILIENT: screening is based on step-hour and HR-hour coverage, NOT validated wear.
+Each population threshold is re-calibrated from EARLY eligible days.
+Late-day comparisons are descriptive; no verified inactivity-event labels exist.
+
+TIHM:
+  participants in comparison: 45
+  early calibration days: 1225
+  late compared days: 842
+  population threshold: 225.40
+  personalized low-activity review flags: 29
+  population low-activity review flags: 111
+  agreement counts: {'both': 29, 'personal_only': 0, 'population_only': 82, 'neither': 731}
+
+RESILIENT:
+  participants in comparison: 67
+  early calibration days: 4698
+  late compared days: 3177
+  population threshold: 108.70
+  personalized low-activity review flags: 297
+  population low-activity review flags: 381
+  agreement counts: {'both': 207, 'personal_only': 90, 'population_only': 174, 'neither': 2706}
+
+TIHM_window_included_sensitivity:
+  participants in comparison: 46
+  early calibration days: 1237
+  late compared days: 973
+  population threshold: 223.00
+  personalized low-activity review flags: 65
+  population low-activity review flags: 174
+  agreement counts: {'both': 65, 'personal_only': 0, 'population_only': 109, 'neither': 799}
+
+NEXT: Inspect reproducibility and cohort changes. Then design
+independently specified injected-anomaly experiments and, separately,
+an app-level check-in simulation. Do not claim clinical accuracy.

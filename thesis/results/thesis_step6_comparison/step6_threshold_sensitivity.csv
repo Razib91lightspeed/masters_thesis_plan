@@ -1,0 +1,7 @@
+dataset,personal_ratio_cutoff,test_participant_days,flagged_test_days,flag_fraction_of_test_days,average_person_flag_fraction,people_with_at_least_one_flag
+TIHM,0.1,934,47,0.05032,0.05635,35
+TIHM,0.25,934,63,0.06745,0.07716,37
+TIHM,0.5,934,110,0.11777,0.12807,42
+RESILIENT,0.1,3177,137,0.04312,0.05994,31
+RESILIENT,0.25,3177,297,0.09348,0.11058,56
+RESILIENT,0.5,3177,699,0.22002,0.23744,67

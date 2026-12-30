@@ -1,0 +1,18 @@
+STEP 7 — STRATIFIED CASE REVIEW; NO GROUND-TRUTH CLINICAL LABELS
+Based on held-out days from Step 6. Sample selection is reproducible.
+A review flag is a recorded activity deviation, not a medical emergency.
+The sample deliberately includes disagreements and unflagged controls.
+Human review should focus on recording consistency, not diagnosing participants.
+
+TIHM: 934 eligible late days across 46 participants
+  both            total=   63   sampled= 8
+  personal_only   total=    0   sampled= 0
+  population_only total=  108   sampled= 8
+  neither         total=  763   sampled= 8
+
+RESILIENT: 3,177 eligible late days across 67 participants
+  both            total=  207   sampled= 8
+  personal_only   total=   90   sampled= 8
+  population_only total=  174   sampled= 8
+  neither         total= 2706   sampled= 8
+

@@ -1,0 +1,28 @@
+THESIS STEP 4 — COHORT SCREENING REVIEW (NOT CLINICAL VALIDATION)
+
+TIHM: 2511/2738 assessed participant-days pass the 50-event/6-hour screen (91.7%).
+TIHM: participants with >=30 screened days: 41/56.
+TIHM: days with no events (UNKNOWN cause): 128.
+Top dates for shared absence of events:
+  2019-06-16: 47/47 participants without events
+  2019-06-15: 10/47 participants without events
+  2019-04-02: 3/3 participants without events
+  2019-06-09: 3/45 participants without events
+  2019-06-11: 3/46 participants without events
+
+RESILIENT: 8720/9970 assessed participant-days pass the 18-step-hour/12-HR-hour screen (87.5%).
+RESILIENT: participants with >=30 screened days: 67/73.
+RESILIENT: days with no recorded HR hours: 615.
+RESILIENT: assessed days with exactly 24 recorded step hours: 9970/9970.
+RESILIENT: recorded zero-step rows / recorded step rows: 148750/239280 (62.2%).
+RESILIENT raw cross-check: 107250/149967 zero-step records have a positive HR record in the same UTC hour (71.5%).
+This is only a same-hour HR presence check, NOT evidence of confirmed wear state or true inactivity.
+
+CAVEATS:
+- TIHM 50-event rule can systematically exclude genuinely quiet days. Do NOT treat it as a valid inactivity-label definition.
+- A TIHM no-event day may be monitoring failure, absence from home, sleep, or another cause.
+- Hourly steps may be zero-filled or routinely exported; verify dataset documentation/device behavior.
+- The first/last observation dates are excluded by the prior audit.
+- UTC date bins may not correspond to participant local days.
+- These screens are for sensitivity analysis; they are not final exclusion criteria.
+- No validated inactivity emergency outcomes were established.

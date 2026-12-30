@@ -1,0 +1,21 @@
+STEP 10 — CONTROLLED INJECTED ACTIVITY REDUCTIONS (SIMULATED, NOT CLINICAL VALIDATION)
+Frozen Step 9 comparisons; earlier personal baselines and population cutoffs are not retrained.
+Baseline selection: only held-out days originally flagged by NEITHER method.
+An injection modifies a day's recorded event/step total, not a medical event.
+A clean/unmodified day is NOT ground-truth proof of health or safety.
+Methods have different initial thresholds; do not infer which is clinically superior.
+
+Injection-detection results:
+  TIHM: 25% reduction; 731 days, 44 people; personal 0 (0.0%), population 103 (14.1%); person-macro 0.0%/19.0%
+  TIHM: 50% reduction; 731 days, 44 people; personal 2 (0.3%), population 469 (64.2%); person-macro 0.3%/65.9%
+  TIHM: 75% reduction; 731 days, 44 people; personal 349 (47.7%), population 731 (100.0%); person-macro 45.5%/100.0%
+  TIHM: 90% reduction; 731 days, 44 people; personal 731 (100.0%), population 731 (100.0%); person-macro 100.0%/100.0%
+  RESILIENT: 25% reduction; 2706 days, 66 people; personal 74 (2.7%), population 106 (3.9%); person-macro 2.5%/5.7%
+  RESILIENT: 50% reduction; 2706 days, 66 people; personal 317 (11.7%), population 396 (14.6%); person-macro 11.1%/18.2%
+  RESILIENT: 75% reduction; 2706 days, 66 people; personal 1228 (45.4%), population 1041 (38.5%); person-macro 43.2%/42.9%
+  RESILIENT: 90% reduction; 2706 days, 66 people; personal 2297 (84.9%), population 1886 (69.7%); person-macro 81.4%/71.9%
+
+Simulated missing-data guard checks: 24 (all classified as insufficient data).
+PokeMe simulation-only replay rows: 20 (no notifications).
+The simulated detection percentages are NOT sensitivity for real emergencies.
+Next: review methodological validity, then test an offline PokeMe check-in state machine.

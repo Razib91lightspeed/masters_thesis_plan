@@ -1,0 +1,29 @@
+THESIS / POKEME — OBSERVATION QUALITY AUDIT
+These are descriptive recording-coverage statistics, not clinical validation.
+The first and last calendar date of each overlapping observation span are excluded.
+Screening thresholds are exploratory and should be tested for sensitivity.
+TIHM: A gap or entire date with no sensor events has UNKNOWN cause.
+RESILIENT: An absent hourly step record is NOT a zero step value.
+RESILIENT: Dates and time bins are UTC, not verified participant-local time.
+TIHM label types are NOT ground-truth inactivity emergencies.
+
+TIHM
+  participants: 56
+  participant_days: 2738
+  days_with_events: 2610
+  days_screen10: 2572
+  days_screen50: 2511
+  invalid_event_times: 0
+  missing_event_participant_ids: 0
+  exact_duplicate_activity_rows_review_before_removing: 0
+
+RESILIENT
+  participants_with_overlap: 73
+  participant_days: 9970
+  days_with_both_recorded: 9355
+  days_screen_12step_6hr: 9236
+  days_screen_18step_12hr: 8720
+  days_screen_22step_18hr: 6793
+  participants_with_at_least_7_screen18_days: 72
+
+NEXT: Review distributions and participant-level failures before defining a usable cohort.

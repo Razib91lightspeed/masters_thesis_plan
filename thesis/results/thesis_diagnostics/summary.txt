@@ -1,0 +1,28 @@
+THESIS DATASET DIAGNOSTICS — FULL CSV READS
+Input directory: /Users/razibhasan/Desktop/thesis
+CSV file content is read locally. Original datasets are never modified.
+
+TIHM
+  Demographic rows: 56; activity events: 1,030,559; physiology records: 17,679; alert records: 608.
+  Alert records with participant IDs present in activity: 608.
+  Alert records falling inside a participant's observed activity min-max range: 605/608.
+  IMPORTANT: This does not establish that alerts correspond to abnormal inactivity; do not convert the 'type' field into inactivity labels.
+  A long gap between home-motion events could also mean sleeping, leaving home, or sensor failure.
+
+RESILIENT (stored locally in PerHeart/)
+  Demographic rows: 73; participant folders with both files: 73.
+  Participant folders with positive HR/steps time-span overlap: 73.
+  'Observed_zero_step_records' counts only recorded zero-step intervals. Absent hourly records are missing data, NOT evidence of inactivity.
+
+CAREUP-IC (stored locally in FrailSafe/)
+  Primary demographic rows: 65; birth years 1938–1964.
+  Participants in both HR and SpO2: 65.
+  Unique participant/time pairs in both HR and SpO2: 41,183.
+  Unique participant/day pairs in both HR and SpO2: 1,489.
+  Zero SpO2 is flagged as suspicious; check device codes and documentation before treating zero as missing or creating clinical thresholds.
+
+MAISON-LLF
+  Demographic rows: 18; observed age range: 60–94; daily feature records: 1,008.
+  Participant count in daily feature table: 18.
+  Daily features can support changes in routine, but do not show the exact time/duration of a within-day inactivity episode.
+

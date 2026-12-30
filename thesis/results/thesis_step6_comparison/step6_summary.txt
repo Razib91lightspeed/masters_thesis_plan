@@ -1,0 +1,48 @@
+THESIS STEP 6 — DESCRIPTIVE REVIEW-RULE COMPARISON (NOT CLINICAL VALIDATION)
+Data: Step 5 day-level scores. No diagnosed inactivity events or verified emergencies.
+Only day-level observations with a usable prior personal baseline are compared.
+Each person is split at 60% of their observed calendar span: early part for calibration; late part for comparison.
+The population cutoff is learned from early eligible readings, then held constant on late readings.
+Personal cutoffs use only preceding reference days (computed by Step 5).
+The two methods are compared on IDENTICAL late eligible participant-days.
+This is descriptive agreement and sensitivity analysis; it does not estimate accuracy or false alarms.
+
+TIHM:
+  Original assessed days: 2,738; participants: 56
+  Eligible days (any period): 2,198
+  Participants with >= 7 eligible early days: 46
+  Early eligible days used to set population threshold: 1,235
+  Held-out late eligible days compared: 934 across 46 participants
+  Population-wide low-activity threshold: <= 223.00 home-motion events/day
+    (10th percentile of eligible EARLY observations, pooled across eligible participants)
+  Personalized cutoff: <= 25% of each person's preceding 21-day median
+  Personalized review flags: 63 (6.7% of compared days)
+  Population-wide review flags: 171 (18.3% of compared days)
+  Agreement categories: {'both': 63, 'personal_only': 0, 'population_only': 108, 'neither': 763}
+  Average participant-level flag fraction: personal 7.7%; population 19.6%
+
+RESILIENT:
+  Original assessed days: 9,970; participants: 73
+  Eligible days (any period): 7,932
+  Participants with >= 7 eligible early days: 67
+  Early eligible days used to set population threshold: 4,698
+  Held-out late eligible days compared: 3,177 across 67 participants
+  Population-wide low-activity threshold: <= 108.70 recorded steps/UTC day
+    (10th percentile of eligible EARLY observations, pooled across eligible participants)
+  Personalized cutoff: <= 25% of each person's preceding 21-day median
+  Personalized review flags: 297 (9.3% of compared days)
+  Population-wide review flags: 381 (12.0% of compared days)
+  Agreement categories: {'both': 207, 'personal_only': 90, 'population_only': 174, 'neither': 2706}
+  Average participant-level flag fraction: personal 11.1%; population 15.4%
+
+INTERPRETATION / CAUTIONS:
+- TIHM home-motion event counts do not directly measure the participant's movement.
+- RESILIENT daily steps are UTC-binned; 24 hourly records do not verify watch wear.
+- An activity flag is not an independently verified inactivity event or emergency.
+- Shared failures and missing signals can distort normal-activity estimates.
+- Longer-followed individuals contribute more day-level observations; review macro rates too.
+- Treat thresholds (10%, 25%, 50%, pooled 10th percentile) as exploratory design choices.
+- No models are trained and no real messages, check-ins, or alerts are sent.
+
+NEXT: Inspect sample flagged days and sensor coverage; define an explicit task and evaluation labels
+before any claim of sensitivity, specificity, accuracy, or emergency-response performance.

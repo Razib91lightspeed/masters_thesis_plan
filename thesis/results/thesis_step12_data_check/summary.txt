@@ -1,0 +1,73 @@
+CAREUP-IC
+  meas_bmi                           people  10   median days    11   with >=28 days   2
+      rows 373, zero values 0.0%, middle 98% of the rest 18.4419 to 35.8107
+  meas_body_temperature              people  14   median days    55   with >=28 days  11
+      rows 39724, zero values 0.0%, middle 98% of the rest 35 to 36.9
+  meas_bp_diastolic                  people  66   median days    17   with >=28 days  17
+      rows 40983, zero values 2.9%, middle 98% of the rest 64 to 88
+  meas_bp_systolic                   people  66   median days    17   with >=28 days  17
+      rows 40983, zero values 2.9%, middle 98% of the rest 108 to 136
+  meas_glucose                       people  26   median days     6   with >=28 days   0
+      rows 226, zero values 0.0%, middle 98% of the rest 73 to 221.25
+  meas_hand_grip_strength            people  46   median days    12   with >=28 days   7
+      rows 739, zero values 0.0%, middle 98% of the rest 8.138 to 406.88
+  meas_heart_rate                    people  66   median days    20   with >=28 days  27
+      rows 290154, zero values 0.4%, middle 98% of the rest 46 to 85
+  meas_pulse_strength                people  49   median days     6   with >=28 days   1
+      rows 863, zero values 46.6%, middle 98% of the rest 1 to 8
+  meas_pulse_wave                    people   0   median days   nan   with >=28 days   0
+      rows 781, zero values 0.0%, middle 98% of the rest nan to nan
+  meas_respiration_rate              people  18   median days    26   with >=28 days   9
+      rows 247711, zero values 0.0%, middle 98% of the rest 10 to 22
+  meas_sleep_summary                 people   0   median days   nan   with >=28 days   0
+      rows 738, zero values 0.0%, middle 98% of the rest nan to nan
+  meas_spo2                          people  65   median days    17   with >=28 days  17
+      rows 41183, zero values 3.0%, middle 98% of the rest 96 to 98
+  meas_weight                        people  65   median days    11   with >=28 days   7
+      rows 1148, zero values 0.0%, middle 98% of the rest 47.5 to 114.812
+
+RESILIENT
+  ScanWatch_Steps: Steps             people  73   median days   178   with >=28 days  69
+      middle 98% 0 to 729
+      STEPS PER DAY, each person's median: lowest 0, quarter 235, middle 432, three quarters 777, highest 5204
+      people whose median is below 500 steps a day: 42 of 73
+  ScanWatch_HR: Heart Rate           people  73   median days   148   with >=28 days  68
+      middle 98% 43 to 111
+  Sleep_physio: Heart Rate           people  72   median days   112   with >=28 days  64
+      middle 98% 42 to 85
+  Sleep_physio: Respiration Rate     people  72   median days   112   with >=28 days  64
+      middle 98% 9 to 25
+  Sleep_physio: SDNN_1               people  71   median days   114   with >=28 days  63
+      middle 98% 21 to 168
+
+TIHM
+  activity                           people  56   median days    52   with >=28 days  45
+  sleep mat                          people  17   median days    59   with >=28 days  13
+  Body Temperature                   people  55   median days    40   with >=28 days  36
+  Body weight                        people  46   median days    29   with >=28 days  24
+  Diastolic blood pressure           people  54   median days    32   with >=28 days  29
+  Heart rate                         people  54   median days    32   with >=28 days  29
+  O/E - muscle mass                  people  45   median days    22   with >=28 days  18
+  Skin Temperature                   people  13   median days    51   with >=28 days   9
+  Systolic blood pressure            people  54   median days    32   with >=28 days  29
+  Total body water                   people  45   median days    22   with >=28 days  18
+
+TIHM alerts: how many have each signal on the same day AND on at least 7 of the 21 days before
+  alerts at exactly midnight: 0%
+alert                     Agitation  Blood pressure  Body temperature  Body water  Pulse  Weight
+alerts                          135             305                 1          68     95       4
+person-days                     115             251                 1          63     76       4
+people                           27              42                 1           6     16       3
+activity                        131             251                 1          66     74       4
+sleep mat                        29              52                 0           0     15       1
+Body Temperature                101             237                 1           7     74       4
+Body weight                      65             206                 1           7     34       4
+Diastolic blood pressure         68             241                 1           8     73       4
+Heart rate                       68             241                 1           8     73       4
+O/E - muscle mass                42             166                 1           5     24       4
+Skin Temperature                 19              56                 0           0     17       1
+Systolic blood pressure          68             241                 1           8     73       4
+Total body water                 42             166                 1           5     24       4
+
+COVID-19-Wearables
+  people with heart rate 120, median days 80, with >=28 days 120

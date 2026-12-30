@@ -1,0 +1,23 @@
+STEP 11 — POKEME OFFLINE CHECK-IN STATE MACHINE (SOFTWARE DEMONSTRATION)
+Replay records: 20; input: /Users/razibhasan/Desktop/thesis/thesis_step10_counterfactual_eval/pokeme_simulated_replay_v1.jsonl
+Simulated timeout: 30 minutes; NO REAL NOTIFICATIONS
+Independent simulated session per input record; all response actions are scripted.
+No emergency classification, clinical label, or continuous physical sensor monitoring.
+Dates in datasets are historical daily bins, not check-in times.
+
+Input status counts:
+  INSUFFICIENT_OR_UNVERIFIED_DATA: 4
+  LOW_ACTIVITY_OBSERVATION_REVIEW_ONLY: 15
+  NO_LOW_ACTIVITY_DEVIATION: 1
+
+Final simulated state counts:
+  CHECK_IN_ACKNOWLEDGED: 8
+  FOLLOW_UP_REVIEW_ONLY: 7
+  MONITORING: 1
+  SENSOR_CHECK_REQUIRED: 4
+
+Interpretation:
+- A low-activity flag triggers a *simulated* check-in prompt.
+- An unanswered check-in ends in FOLLOW_UP_REVIEW_ONLY, never a medical/emergency decision.
+- Missing observations lead to SENSOR_CHECK_REQUIRED, not inactivity detection.
+- This does not test real delivery, user interaction, network reliability, or response latency.

@@ -1,0 +1,28 @@
+{
+  "experiment": "counterfactual isolated reductions to originally unflagged held-out daily activity",
+  "version": "pokeme-thesis-simulation-v1",
+  "input_sha256": {
+    "thesis_step9_protocol_v1/protocol_manifest.json": "4f55b9c5dc830458945931d9d589850585d7998f61b2d4840b71524c09e836d9",
+    "thesis_step9_protocol_v1/tihm_heldout_comparison.csv": "b7efa2a591396af6dd56b677a319f2f2a5c028509c5a684bb03715a0e2ee0bb4",
+    "thesis_step9_protocol_v1/resilient_heldout_comparison.csv": "e93b314a86528eea59abd82c51d2ed69574bb5e13f4e1607779226e39877335d"
+  },
+  "source_protocol": "pokeme-thesis-protocol-v1.0-candidate",
+  "drop_fractions": [
+    0.25,
+    0.5,
+    0.75,
+    0.9
+  ],
+  "selection": "only held-out days originally flagged by neither threshold, with usable personal baseline",
+  "injection": "floor(original recorded daily activity * (1 - reduction_fraction))",
+  "history_policy": "prior personal medians and population cutoffs remain frozen; no altered value enters the history",
+  "metrics": "fraction of deliberately modified days flagged; descriptive, not clinical sensitivity or specificity",
+  "limitations": [
+    "Simulated changes to daily event/step totals are not confirmed within-day inactivity episodes.",
+    "Originally unflagged days are not verified clinically normal days.",
+    "Method operating points were chosen differently and are not matched for alert burden.",
+    "Repeated days belong to the same participants; participant-macro rates are supplied.",
+    "No true emergency labels, medical accuracy, or real alert testing.",
+    "A simulated missing observation is passed through a guard function; this is a software check, not validation of physical sensor failures."
+  ]
+}

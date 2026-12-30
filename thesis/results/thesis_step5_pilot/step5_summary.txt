@@ -1,0 +1,33 @@
+STEP 5: EXPLORATORY PERSONALIZED ACTIVITY BASELINE — NOT CLINICAL VALIDATION
+Lookback: 21 calendar days; minimum prior reference: 7 days
+Review threshold: current recorded activity <= 25% of personal prior median
+Only earlier observations are used to construct each baseline (no look-ahead).
+No emergency ground truth exists for these low-activity flags.
+All screening conditions are illustrative, not final cohort criteria.
+
+TIHM:
+  Participants in scored output: 56
+  Participant-days assessed: 2738
+  NO_LOW_ACTIVITY_DEVIATION: 2107
+  INSUFFICIENT_PERSONAL_BASELINE: 368
+  INSUFFICIENT_OR_UNVERIFIED_DATA: 172
+  LOW_ACTIVITY_OBSERVATION_REVIEW_ONLY: 91
+
+RESILIENT:
+  Participants in scored output: 73
+  Participant-days assessed: 9970
+  NO_LOW_ACTIVITY_DEVIATION: 7282
+  INSUFFICIENT_OR_UNVERIFIED_DATA: 1250
+  INSUFFICIENT_PERSONAL_BASELINE: 788
+  LOW_ACTIVITY_OBSERVATION_REVIEW_ONLY: 650
+
+TIHM possible shared outage review dates (includes published 2019-06-14 warning): 2019-06-14, 2019-06-16
+Offline PokeMe replay examples written: 24
+Limitations:
+- TIHM motion-event counts reflect sensors, not confirmed person activity.
+- TIHM quiet days may be genuine rest or unreported sensor failure.
+- RESILIENT daily steps are UTC-binned; participant local days are unverified.
+- RESILIENT HR presence cannot validate wear state or true immobility.
+- No clinical sensitivity/specificity, false-alarm rate, or accuracy can be estimated.
+- Baselines may be biased by selectively observed days; inspect flagged examples.
+- This script sends no real check-in or emergency notifications.

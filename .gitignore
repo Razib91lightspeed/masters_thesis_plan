@@ -1,0 +1,27 @@
+# macOS and Python
+.DS_Store
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.env
+
+# Datasets: too large for GitHub, and other people own them
+thesis/data/*
+!thesis/data/README.md
+thesis/unused/
+
+# Articles may not be shared again. The overview is only a working file
+thesis/papers/
+thesis/overview/
+
+# Results: keep summaries, leave out every table and plot with single participants
+thesis/results/**
+!thesis/results/**/
+!thesis/results/**/*.txt
+!thesis/results/**/*.json
+!thesis/results/**/*_summary.csv
+!thesis/results/**/*_sensitivity.*
+!thesis/results/**/*_coverage.csv
+!thesis/results/**/*_label_types.csv
+!thesis/results/**/*_injection_detection.png
