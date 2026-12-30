@@ -1,0 +1,33 @@
+People per age group, and people with at least 28 days per signal
+
+TIHM
+           people  activity  heart rate  body temperature  has alerts
+group                                                                
+(70, 80]       17        15           9                14          16
+(80, 90]       26        19          13                13          21
+(90, 110]      13        11           7                 9          12
+
+RESILIENT
+          people  heart rate  breathing and HRV
+group                                          
+               3           3                  3
+[72, 75]      11          11                 10
+[76, 87]      45          42                 40
+[88, 99]      14          12                 11
+
+MAISON-LLF
+       people
+group        
+60-69       3
+70-79       9
+80-89       5
+90+         1
+
+CAREUP-IC (age in 2024)
+       people
+group        
+60-69      16
+70-79      37
+80-89      12
+
+HAR70+: 18 people aged 70 to 95, from the paper. COVID-19 smartwatch data: no age in the files.

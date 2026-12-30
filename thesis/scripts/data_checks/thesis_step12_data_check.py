@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pandas as pd
 
-SCRIPTS = Path(__file__).resolve().parent
+SCRIPTS = Path(__file__).resolve().parent.parent
 DATA = SCRIPTS.parent / "data"
 OUT = SCRIPTS.parent / "results" / "thesis_step12_data_check"
 OUT.mkdir(parents=True, exist_ok=True)

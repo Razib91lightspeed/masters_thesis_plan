@@ -1,0 +1,5 @@
+age,people,same limits for all,personal,personal CUSUM,Isolation Forest
+"[72, 75]",10,37%,52%,0%,52%
+"[76, 87]",40,21%,32%,0%,36%
+"[88, 99]",10,10%,29%,0%,34%
+unknown,3,0%,43%,0%,48%

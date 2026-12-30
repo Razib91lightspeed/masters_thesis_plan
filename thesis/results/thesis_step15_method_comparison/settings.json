@@ -1,0 +1,124 @@
+{
+  "seed": 42,
+  "folds": 5,
+  "events_per_person": 10,
+  "changes": {
+    "heart rate +5": [
+      3,
+      {
+        "resting_hr": [
+          5,
+          1
+        ],
+        "day_hr": [
+          5,
+          1
+        ],
+        "sleep_hr": [
+          5,
+          1
+        ]
+      }
+    ],
+    "heart rate +10": [
+      3,
+      {
+        "resting_hr": [
+          10,
+          1
+        ],
+        "day_hr": [
+          10,
+          1
+        ],
+        "sleep_hr": [
+          10,
+          1
+        ]
+      }
+    ],
+    "breathing +3": [
+      3,
+      {
+        "breathing": [
+          3,
+          1
+        ]
+      }
+    ],
+    "HRV -30%": [
+      3,
+      {
+        "hrv": [
+          0,
+          0.7
+        ]
+      }
+    ],
+    "activity -50%": [
+      5,
+      {
+        "steps": [
+          0,
+          0.5
+        ],
+        "active_hours": [
+          0,
+          0.7
+        ]
+      }
+    ],
+    "several small changes": [
+      5,
+      {
+        "resting_hr": [
+          4,
+          1
+        ],
+        "day_hr": [
+          4,
+          1
+        ],
+        "sleep_hr": [
+          4,
+          1
+        ],
+        "breathing": [
+          1.5,
+          1
+        ],
+        "hrv": [
+          0,
+          0.85
+        ],
+        "steps": [
+          0,
+          0.7
+        ],
+        "active_hours": [
+          0,
+          0.85
+        ]
+      }
+    ]
+  },
+  "flags_per_day": {
+    "1 flag per 2 weeks": 0.07142857142857142,
+    "1 flag per month": 0.03333333333333333
+  },
+  "baseline_days": 21,
+  "gap_days": 7,
+  "min_signals": 3,
+  "mobile": [
+    "steps",
+    "active_hours"
+  ],
+  "wearable": [
+    "resting_hr",
+    "day_hr",
+    "sleep_hr",
+    "breathing",
+    "hrv",
+    "sleep_hours"
+  ]
+}

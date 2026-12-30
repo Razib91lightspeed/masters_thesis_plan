@@ -1,0 +1,18 @@
+1. ORIGIN: comparison with the official files (downloads some of them, nothing is saved)
+  TIHM_Dataset: 21 files identical to Zenodo record 7622128, 0 different, 0 not in your folder
+  RESILIENT: 296 files identical to Zenodo record 16755408, 0 different, 0 not in your folder
+  CAREUP-IC: 20 files identical to Zenodo record 15622154, 0 different, 1 not in your folder
+      not in your folder: careup_dataset_description.pdf
+  maison-llf: 3 files identical to Zenodo record 17943110, 0 different, 0 not in your folder
+
+2. BEHAVIOUR: heart rate over time
+  RESILIENT          people  73   differ between people  32%   memory  0.52   daily rhythm 13.2 bpm, repeats  0.95   irregular timing  91%
+  CAREUP-IC          people  24   differ between people  72%   memory  0.84   daily rhythm 16.4 bpm, repeats  0.96   irregular timing  14%
+  TIHM sleep mat     people  17   differ between people  44%   memory  0.79   daily rhythm 10.0 bpm, repeats  0.99   irregular timing   1%
+  COVID (20 people)  people  20   differ between people  18%   memory  0.99   daily rhythm 24.5 bpm, repeats  1.00   irregular timing  46%
+  RANDOM control     people  20   differ between people   0%   memory -0.00   daily rhythm  4.1 bpm, repeats  0.07   irregular timing   0%
+
+3. BEHAVIOUR: blood pressure
+  TIHM               pairs   2305   upper and lower move together  0.69   values in the middle third  58%
+  CAREUP-IC          pairs  39789   upper and lower move together  0.49   values in the middle third  21%
+  SYNTHETIC control  pairs  60000   upper and lower move together  0.66   values in the middle third  35%

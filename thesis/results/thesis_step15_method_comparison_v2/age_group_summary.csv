@@ -1,0 +1,5 @@
+age,people,same limits for all,personal,personal EWMA,Isolation Forest
+"[72, 75]",10,37%,51%,28%,57%
+"[76, 87]",41,20%,48%,31%,53%
+"[88, 99]",11,23%,51%,35%,62%
+unknown,3,0%,53%,48%,59%

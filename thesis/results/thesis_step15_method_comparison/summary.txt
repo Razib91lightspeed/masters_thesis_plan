@@ -1,0 +1,68 @@
+Reading RESILIENT ...
+People with at least 35 days: 69
+Days with a value and a personal baseline, per signal:
+  mobile   steps         days  7318   people  68
+  mobile   active_hours  days  7318   people  68
+  wearable resting_hr    days  7480   people  68
+  wearable day_hr        days  7480   people  68
+  wearable sleep_hr      days   248   people  34
+  wearable breathing     days   248   people  34
+  wearable hrv           days   248   people  34
+  wearable sleep_hours   days  7785   people  68
+Fold 1 of 5 done
+Fold 2 of 5 done
+Fold 3 of 5 done
+Fold 4 of 5 done
+Fold 5 of 5 done
+
+UNCHANGED DAYS: flags per person per week (test people, 69 people, 6470 days)
+  1 flag per 2 weeks: same limits for all 0.75, personal 0.58, personal CUSUM 0.00, Isolation Forest 0.59, personal, wearable only 0.52, personal, mobile only 0.57
+  1 flag per month: same limits for all 0.23, personal 0.33, personal CUSUM 0.00, Isolation Forest 0.34, personal, wearable only 0.24, personal, mobile only 0.33
+
+CHANGES FOUND at 1 flag per 2 weeks (in brackets: flagged anyway, without a change)
+method                same limits for all   personal personal CUSUM Isolation Forest personal, wearable only personal, mobile only
+change                                                                                                                            
+heart rate +5                   18% (16%)  31% (11%)        0% (0%)        37% (13%)               60% (18%)             12% (12%)
+heart rate +10                  27% (16%)  69% (10%)        0% (0%)        71% (11%)               88% (14%)             11% (11%)
+breathing +3                    15% (16%)  13% (12%)        0% (0%)        14% (13%)               17% (16%)             12% (12%)
+HRV -30%                        16% (16%)  14% (13%)        0% (0%)        13% (12%)               16% (15%)             13% (13%)
+activity -50%                   19% (18%)  20% (16%)        0% (0%)        21% (15%)               23% (23%)             27% (15%)
+several small changes           21% (18%)  35% (15%)        0% (0%)        39% (16%)               61% (24%)             18% (16%)
+
+CHANGES FOUND at 1 flag per month (in brackets: flagged anyway, without a change)
+method                same limits for all  personal personal CUSUM Isolation Forest personal, wearable only personal, mobile only
+change                                                                                                                           
+heart rate +5                    11% (7%)  14% (5%)        0% (0%)         17% (6%)                35% (8%)               5% (5%)
+heart rate +10                   14% (7%)  48% (5%)        0% (0%)         51% (6%)                69% (6%)               4% (4%)
+breathing +3                      7% (7%)   6% (6%)        0% (0%)          7% (7%)                 9% (8%)               5% (5%)
+HRV -30%                          8% (8%)   7% (6%)        0% (0%)          8% (7%)                 8% (7%)               6% (6%)
+activity -50%                     9% (9%)   9% (8%)        0% (0%)          9% (8%)               12% (12%)               9% (7%)
+several small changes            12% (9%)  14% (7%)        0% (0%)         19% (9%)               31% (11%)               7% (6%)
+
+DIFFERENCE to 'same limits for all', 95 % interval (1 flag per 2 weeks)
+  heart rate +5          personal          +13%  (+3% to +22%)
+  heart rate +5          personal CUSUM    -18%  (-26% to -11%)
+  heart rate +5          Isolation Forest  +19%  (+8% to +29%)
+  heart rate +10         personal          +42%  (+30% to +54%)
+  heart rate +10         personal CUSUM    -27%  (-36% to -19%)
+  heart rate +10         Isolation Forest  +44%  (+31% to +56%)
+  breathing +3           personal          -2%  (-10% to +5%)
+  breathing +3           personal CUSUM    -15%  (-23% to -9%)
+  breathing +3           Isolation Forest  -2%  (-10% to +6%)
+  HRV -30%               personal          -3%  (-10% to +4%)
+  HRV -30%               personal CUSUM    -16%  (-23% to -10%)
+  HRV -30%               Isolation Forest  -3%  (-11% to +3%)
+  activity -50%          personal          +0%  (-10% to +9%)
+  activity -50%          personal CUSUM    -19%  (-28% to -12%)
+  activity -50%          Isolation Forest  +1%  (-8% to +10%)
+  several small changes  personal          +14%  (+4% to +23%)
+  several small changes  personal CUSUM    -21%  (-30% to -13%)
+  several small changes  Isolation Forest  +18%  (+7% to +27%)
+
+BY AGE GROUP: 'several small changes' found, 1 flag per 2 weeks
+method    people same limits for all personal personal CUSUM Isolation Forest
+age                                                                          
+[72, 75]      10                 37%      52%             0%              52%
+[76, 87]      40                 21%      32%             0%              36%
+[88, 99]      10                 10%      29%             0%              34%
+unknown        3                  0%      43%             0%              48%
