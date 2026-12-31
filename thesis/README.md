@@ -72,6 +72,23 @@ The proposal lists 12 parameters. 7 are ready, 3 are partly ready and 2 are miss
 
 In RESILIENT a watch counted the steps and measured the heart rate. A mat under the mattress measured sleep, breathing and HRV.
 
+### Which parameters belong to the same person
+
+Parameters are connected only inside one person. The key of every row is **dataset + person + day**. Values of different people or datasets are never combined, and an empty value stays empty.
+
+| Dataset | Parameters in the same person | People with at least 28 good days of each |
+| --- | --- | --- |
+| RESILIENT | Heart rate, HRV, breathing, steps, physical activity, sleep | 60 of 73. For 57 of them, all six were measured on the same days |
+| TIHM | Heart rate and temperature | 28 of 56 |
+| TIHM | Temperature and movement at home | 36 of 56 |
+| TIHM | Heart rate, breathing, temperature, movement at home, sleep | 10 of 56 |
+
+- RESILIENT is the main dataset, because 57 people have six parameters together. It has no temperature.
+- Temperature can only be studied in TIHM, together with heart rate or movement. TIHM has no HRV.
+- No dataset has all seven ready parameters in one person, so the thesis does not study all seven together.
+
+The counts come from `scripts/data_checks/check_same_person.py`.
+
 ### What this data can and cannot show
 
 - It can show that a day is **unusual** for a person.
